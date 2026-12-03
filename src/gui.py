@@ -37,8 +37,8 @@ def safe_read_settings():
     This prevents crashes on Windows when the file is locked by another process.
     """
     try:
-        if os.path.exists("settings.json"):
-            with open("settings.json", "r", encoding="utf-8") as f:
+        if os.path.exists(SETTINGS_FILE):
+            with open(SETTINGS_FILE, "r", encoding="utf-8") as f:
                 return json.load(f)
     except Exception:
         pass
