@@ -21,9 +21,19 @@ import os
 import csv
 
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PASSWORDS_FILE = os.path.join(BASE_DIR, "passwords.txt")
-SETTINGS_FILE = os.path.join(BASE_DIR, "settings.json")
+def get_app_data_dir():
+    if os.name == 'nt':
+        base = os.getenv('APPDATA')
+    else:
+        base = os.path.expanduser("~/.config")
+
+    app_dir = os.path.join(base, "PasswordGenerator")
+    os.makedirs(app_dir, exist_ok=True)
+    return app_dir
+
+APP_DATA_DIR = get_app_data_dir()
+PASSWORDS_FILE = os.path.join(APP_DATA_DIR, "passwords.txt")
+SETTINGS_FILE = os.path.join(APP_DATA_DIR, "settings.json")
 
 
 # ===============================================================================================
