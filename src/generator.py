@@ -493,11 +493,16 @@ def load_passwords(file_path: str) -> list[dict]:
         return load_passwords_txt(file_path)
 
 
-def search_passwords(passwords, query):
+def search_passwords(passwords: list[dict], query: str) -> list[dict]:
     """
-    Search passwords by service name (case-insensitive).
+    Filter passwords by service name (case-insensitive).
 
-    Returns a filtered list of dictionaries.
+    Args:
+        passwords: List of dictionaries with keys "service", "login", "password".
+        query: Substring to search for in the "service" field.
+
+    Returns:
+        A filtered list of dictionaries whose "service" contains the query.
     """
     return [p for p in passwords if query.lower() in p["service"].lower()]
 
@@ -506,15 +511,15 @@ def search_passwords(passwords, query):
 # ============================================================================================
 
 
-def main():
+def main() -> None:
     """
-    The main controller of the application.
+    Run the CLI version of the Password Generator.
 
-    Greets the user and starts the application cycle. After each cycle,
-    asks the user if they want to restart the generation.
+    Greets the user, prompts for password parameters, generates a password,
+    evaluates its strength, and asks whether to repeat.
     """
     while True:
-        greed()
+        show_welcome()
         user_length = get_number("Enter your password length: ")
 
         print("\nChoose character types: ")
