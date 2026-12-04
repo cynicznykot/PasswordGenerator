@@ -106,12 +106,12 @@ def get_number(prompt: str) -> int:
 # ==============================================================================================
 
 
-def get_character_options():
+def get_character_options() -> tuple[bool, bool, bool]:
     """
-    Get password complexity settings from the user
-    based on the presence of letters, numbers, and symbols.
+    Ask the user which character types to include in the password.
 
-    Returns data for creating a password.
+    Returns:
+        A tuple of three booleans: (use_letters, use_digits, use_symbols).
     """
     user_letters = input("Include letters? (y/n): ").lower() == 'y'
     user_digits = input("Include digits? (y/n): ").lower() == 'y'
@@ -119,11 +119,22 @@ def get_character_options():
     return user_letters, user_digits, user_symbols
 
 
-def build_character_pool(user_letters, user_digits, user_symbols):
+def build_character_pool(
+        user_letters: bool,
+        user_digits: bool,
+        user_symbols: bool
+) -> str:
     """
-    Build a character pool based on user preferences.
+    Build a string of allowed characters based on user preferences.
 
-    Returns a string containing allowed characters for password generation.
+    Args:
+        user_letters: Whether to include ASCII letters (a-z, A-Z).
+        user_digits: Whether to include digits (0-9).
+        user_symbols: Whether to include punctuation symbols.
+
+    Returns:
+        A string containing all allowed characters.
+        Empty string if no character type were selected.
     """
     characters = ""
     if user_letters:
