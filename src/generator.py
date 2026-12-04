@@ -55,12 +55,12 @@ SETTINGS_FILE = os.path.join(APP_DATA_DIR, "settings.json")
 # ===============================================================================================
 
 
-def greed():
+def show_welcome() -> None:
     """
-    Display welcome message.
+    Display the welcome message for the CLI version.
 
-    Shows a formatted welcome screen with emojis and explains the goal
-    of the game. Includes short pauses for better user experience.
+    Prints a formatted greeting explaining the purpose of the application
+    and the allowed password length range.
     """
     print("\n" + "=" * 50)
     print("🔑 Welcome to the 'Personal Password Generator'!")
@@ -72,13 +72,19 @@ def greed():
           "your needs!")
 
 
-def get_number(prompt):
+def get_number(prompt: str) -> int:
     """
-       Get a valid integer from the user.
+    Prompt the user for an integer within the valid range.
 
-       Continuously prompts the user until a valid integer is entered.
-       Handles ValueError exceptions and displays an error message.
-       """
+    Repeatedly asks for input until a valid integer between 16 and 64
+    is entered. Handles non-integer input gracefully.
+
+    Args:
+        prompt: The text displayed to the user before input.
+
+    Returns:
+        A valid integer in the range [16, 64].
+    """
     while True:
         try:
             user_length = int(input(prompt))
