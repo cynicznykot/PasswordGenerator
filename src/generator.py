@@ -285,9 +285,13 @@ def load_passwords_txt(file_path: str | None = None) -> list[dict]:
     return passwords
 
 
-def save_passwords_csv(file_path, passwords):
+def save_passwords_csv(file_path: str, passwords: list[dict]) -> None:
     """
     Save passwords to a CSV file with headers: service, login, password.
+
+    Args:
+        file_path: Path to the output .csv file.
+        passwords: List of dictionaries with keys "service", "login", "password".
     """
     with open(file_path, 'w', encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=["service", "login", "password"])
@@ -295,12 +299,15 @@ def save_passwords_csv(file_path, passwords):
         writer.writerows(passwords)
 
 
-def load_passwords_csv(file_path):
+def load_passwords_csv(file_path: str) -> list[dict]:
     """
     Load passwords from a CSV file.
 
-    Expects headers: service, login, password.
-    Returns a list of dictionaries.
+    Args:
+        file_path: Path to the .csv file.
+
+    Returns:
+        A list of dictionaries with keys "service", "login", "password".
     """
     passwords = []
     with open(file_path, 'r', encoding="utf-8") as f:
