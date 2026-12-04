@@ -1,13 +1,14 @@
 """
-The password generator app.
+Core logic for the Password Generator application.
 
-A small application that allows you to generate a password of any complexity using a user-friendly
-graphical interface with accessible settings and save it in a convenient 'txt' file so you don't forget
-your social media passwords.
+This module provides functions for:
+- Generating cryptographically secure passwords
+- Evaluating password strength
+- Saving and loading passwords in various formats (TXT, CSV, JSON, DOCX, PDF)
 
-This module contains the core logic for generating password, evaluating their strength,
-and it's used by both the CLI and the GUI versions of the application.
+It is used by both the CLI and GUI versions of the application.
 """
+
 import json
 from secrets import choice
 from docx import Document
@@ -74,7 +75,7 @@ def get_number(prompt):
                 continue
             if user_length > 64:
                 print("⚠️ Warning! The password is too long!")
-                print("🛡️ The password must be at least 64 characters long!")
+                print("🛡️ The password must be no more than 64 characters long!")
                 continue
             return user_length
         except ValueError:
