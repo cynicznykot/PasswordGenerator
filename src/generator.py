@@ -146,12 +146,18 @@ def build_character_pool(
     return characters
 
 
-def generate_password(length, character_pool):
+def generate_password(length: int, character_pool: str) -> str | None:
     """
-    Generate a password based on the entered data.
+    Generate a cryptographically secure password.
 
-    Generation will not occur if the user has not previously
-    selected password settings (no letters, numbers, or symbols).
+    Uses 'secrets.choice' to select characters randomly from the pool.
+
+    Args:
+        length: Desired password length.
+        character_pool: String of allowed characters.
+
+    Returns:
+        A generated password string, or None if the character pool is empty.
     """
     if not character_pool:
         print("❌ Error! No characters selected!")
@@ -159,12 +165,19 @@ def generate_password(length, character_pool):
     return "".join(choice(character_pool) for _ in range(length))
 
 
-def check_strength(password):
+def check_strength(password: str) -> str:
     """
-    Password strength check based on input data.
-    Total password length, including presence of letters,
-    numbers, and symbols.
+    Evaluate the strength of a password.
 
+    The score is based on:
+    - Length (16-29 -> +1, 30+ -> +2)
+    - Presence of lowercase, uppercase, digits, and symbols (each +1)
+
+    Args:
+        password: The password string to evaluate.
+
+    Returns:
+        One of: "Not Sage", "Moderate", "Very Strong".
     """
     score = 0
 
