@@ -206,9 +206,12 @@ def check_strength(password: str) -> str:
         return "Very Strong"
 
 
-def generate_again():
+def generate_again() -> bool:
     """
-    Asks the user if he wants to repeat the generation of a new password.
+    Ask the user whether to generate another password.
+
+    Returns:
+        True if the user wants to continue, False otherwise.
     """
     user_answer = input("Do you want to generate another password? (y/n): ").lower()
     positive = ['y', 'yes', 'yeah', 'da', 'd', 'a']
@@ -223,10 +226,16 @@ def generate_again():
         return generate_again()
 
 
-def save_passwords_txt(file_path, passwords):
+def save_passwords_txt(file_path: str, passwords: list[dict]) -> None:
     """
-    Save passwords to a .txt file in the format:
-    Service: ... | Login/email: ... | Password: ...
+    Save passwords to a plain text file.
+
+    Each password is written on a separate line in the format:
+    "Service: ... | Login/email: ... | Password: ..."
+
+    Args:
+        file_path: Path to the output .txt file.
+        passwords: List of dictionaries with keys "service", "login", "password".
     """
     try:
         with open(file_path, "w", encoding="utf-8") as f:
