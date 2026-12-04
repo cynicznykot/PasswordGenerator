@@ -350,9 +350,13 @@ def load_passwords_json(file_path: str) -> list[dict]:
         return json.load(f)
 
 
-def save_passwords_docx(file_path, passwords):
+def save_passwords_docx(file_path: str, passwords: list[dict]) -> None:
     """
     Save passwords to a Word (.docx) document as a table.
+
+    Args:
+        file_path: Path to the output .docx file.
+        passwords: List of dictionaries with keys "service", "login", "password".
     """
     if not passwords:
         return
@@ -376,11 +380,17 @@ def save_passwords_docx(file_path, passwords):
     doc.save(file_path)
 
 
-def load_passwords_docx(file_path):
+def load_passwords_docx(file_path: str) -> list[dict]:
     """
     Load passwords from a Word (.docx) document.
 
-    Reads the first table in the document and converts it to a list of dictionaries.
+    Reads the first table in the document.
+
+    Args:
+        file_path: Path to the .docx file.
+
+    Returns:
+        A list of dictionaries with keys "service", "login", "password".
     """
     doc = Document(file_path)
     passwords = []
