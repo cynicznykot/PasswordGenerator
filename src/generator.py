@@ -443,11 +443,16 @@ def save_passwords_pdf(file_path: str, passwords: list[dict]) -> None:
     doc.build(elements)
 
 
-def save_passwords(file_path, passwords):
+def save_passwords(file_path: str, passwords: list[dict]) -> None:
     """
-    Save passwords to a file based on its extension.
+    Save passwords to a file, choosing the format by extension.
 
-    Supported formats: .txt, .csv, .json, .docx, .pdf.
+    Supported extensions: .txt, .csv, .json, .docx, .pdf.
+    Defaults to plain text if the extension is unknown.
+
+    Args:
+        file_path: Path to the output file.
+        passwords: List of dictionaries with keys "service", "login", "password".
     """
 
     ext = os.path.splitext(file_path)[1].lower()
@@ -464,7 +469,19 @@ def save_passwords(file_path, passwords):
         return save_passwords_txt(file_path, passwords)
 
 
-def load_passwords(file_path):
+def load_passwords(file_path: str) -> list[dict]:
+    """
+    Load passwords from a file, choosing the format by extension.
+
+    Supported extensions: .txt, .csv, .json, .docx.
+    Defaults to plain text if the extension is unknown/
+
+    Args:
+        file_path: Path to the input file.
+
+    Returns:
+        A list of dictionaries with keys "service", "login", "password".
+    """
     ext = os.path.splitext(file_path)[1].lower()
     if ext == ".csv":
         return load_passwords_csv(file_path)
