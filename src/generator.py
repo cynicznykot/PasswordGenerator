@@ -22,7 +22,19 @@ import os
 import csv
 
 
-def get_app_data_dir():
+def get_app_data_dir() -> str:
+    """
+    Return the path to the application data directory.
+
+    The directory is platform-dependent:
+    - Windows: %APPDATA%/PasswordGenerator
+    - Linux/macOS: ~/.config/PasswordGenerator
+
+    The directory is created if it does not exist.
+
+    Returns:
+        Absolute path to the application data directory.
+    """
     if os.name == 'nt':
         base = os.getenv('APPDATA')
     else:
@@ -31,6 +43,7 @@ def get_app_data_dir():
     app_dir = os.path.join(base, "PasswordGenerator")
     os.makedirs(app_dir, exist_ok=True)
     return app_dir
+
 
 APP_DATA_DIR = get_app_data_dir()
 PASSWORDS_FILE = os.path.join(APP_DATA_DIR, "passwords.txt")
