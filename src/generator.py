@@ -245,12 +245,17 @@ def save_passwords_txt(file_path: str, passwords: list[dict]) -> None:
         print(f"Error saving to {file_path}: {e}")
 
 
-def load_passwords_txt(file_path=PASSWORDS_FILE):
+def load_passwords_txt(file_path: str | None = None) -> list[dict]:
     """
-    Load passwords from a .txt file.
+    Load passwords from a plain text file.
 
-    Returns a list of dictionaries: [{"service": ..., "login": ..., "password": ...}]
-    Returns an empty list if the file doesn't exist of is empty.
+    Args:
+        file_path: Path to the .txt file. If None, uses the default
+            PASSWORDS_FILE path.
+
+    Returns:
+        A list of dictionaries with keys "service", "login", "password".
+        Empty list if the file does not exist or is empty.
     """
     if not os.path.exists(file_path):
         return []
