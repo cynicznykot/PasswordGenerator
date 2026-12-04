@@ -407,8 +407,14 @@ def load_passwords_docx(file_path: str) -> list[dict]:
     return passwords
 
 
-def save_passwords_pdf(file_path, passwords):
-    """Save passwords to a PDF file as a table."""
+def save_passwords_pdf(file_path: str, passwords: list[dict]) -> None:
+    """
+    Save passwords to a PDF file as a table.
+
+    Args:
+        file_path: Path to the output .pdf file.
+        passwords: List of dictionaries with keys "service", "login", "password".
+    """
     doc = SimpleDocTemplate(file_path, pagesize=A4, title="Saved Passwords")
 
     styles = getSampleStyleSheet()
