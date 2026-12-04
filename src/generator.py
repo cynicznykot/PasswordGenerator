@@ -321,19 +321,28 @@ def load_passwords_csv(file_path: str) -> list[dict]:
     return passwords
 
 
-def save_passwords_json(file_path, passwords):
+def save_passwords_json(file_path: str, passwords: list[dict]) -> None:
     """
     Save passwords to a JSON file as a list of dictionaries.
+
+    Args:
+        file_path: Path to the output .json file.
+        passwords: List of dictionaries with keys "service", "login", "password."
     """
     with open(file_path, 'w', encoding="utf-8") as f:
         json.dump(passwords, f, ensure_ascii=False, indent=4)
 
 
-def load_passwords_json(file_path):
+def load_passwords_json(file_path: str) -> list[dict]:
     """
     Load passwords from a JSON file.
 
-    Returns a list of dictionaries. Returns an empty list if the file is empty or doesn't exist.
+    Args:
+        file_path: Path to the .json file.
+
+    Returns:
+        A list of dictionaries with keys "service", "login", "password".
+        Empty list if the file does not exist or is empty.
     """
     if not os.path.exists(file_path) or os.path.getsize(file_path) == 0:
         return []
