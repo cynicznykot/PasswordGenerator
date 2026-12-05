@@ -177,7 +177,7 @@ def check_strength(password: str) -> str:
         password: The password string to evaluate.
 
     Returns:
-        One of: "Not Sage", "Moderate", "Very Strong".
+        One of: "Not Safe", "Moderate", "Very Strong".
     """
     score = 0
 
@@ -474,7 +474,7 @@ def load_passwords(file_path: str) -> list[dict]:
     Load passwords from a file, choosing the format by extension.
 
     Supported extensions: .txt, .csv, .json, .docx.
-    Defaults to plain text if the extension is unknown/
+    Defaults to plain text if the extension is unknown.
 
     Args:
         file_path: Path to the input file.
