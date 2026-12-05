@@ -48,6 +48,7 @@ def get_app_data_dir() -> str:
 APP_DATA_DIR = get_app_data_dir()
 PASSWORDS_FILE = os.path.join(APP_DATA_DIR, "passwords.txt")
 SETTINGS_FILE = os.path.join(APP_DATA_DIR, "settings.json")
+SYMBOLS = string.punctuation
 
 
 # ===============================================================================================
@@ -142,7 +143,7 @@ def build_character_pool(
     if user_digits:
         characters += string.digits
     if user_symbols:
-        characters += string.punctuation
+        characters += SYMBOLS
     return characters
 
 
@@ -194,7 +195,7 @@ def check_strength(password: str) -> str:
         score += 1
     if any(c.isdigit() for c in password):
         score += 1
-    if any(c in "!@#$%^&*()" for c in password):
+    if any(c in SYMBOLS for c in password):
         score += 1
 
     # Return result
