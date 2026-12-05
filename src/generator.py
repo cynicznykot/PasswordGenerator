@@ -214,17 +214,17 @@ def generate_again() -> bool:
     Returns:
         True if the user wants to continue, False otherwise.
     """
-    user_answer = input("Do you want to generate another password? (y/n): ").lower()
-    positive = ['y', 'yes', 'yeah', 'da', 'd', 'a']
-    negative = ['n', 'no', 'not', 'net', 'nope']
+    while True:
+        user_answer = input("Do you want to generate another password? (y/n): ").lower()
+        positive = ['y', 'yes', 'yeah', 'da', 'd', 'a']
+        negative = ['n', 'no', 'not', 'net', 'nope']
 
-    if user_answer in positive:
-        return True
-    elif user_answer in negative:
-        return False
-    else:
+        if user_answer in positive:
+            return True
+        elif user_answer in negative:
+            return False
         print("⚠️ Please answer 'y' or 'n'!")
-        return generate_again()
+
 
 
 def save_passwords_txt(file_path: str, passwords: list[dict]) -> None:
