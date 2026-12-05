@@ -12,7 +12,7 @@ It is used by both the CLI and GUI versions of the application.
 import json
 from secrets import choice
 from docx import Document
-from reportlab.lib.pagesizes import A4, landscape
+from reportlab.lib.pagesizes import A4
 from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer
 from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet
@@ -257,8 +257,8 @@ def load_passwords_txt(file_path: str | None = None) -> list[dict]:
         A list of dictionaries with keys "service", "login", "password".
         Empty list if the file does not exist or is empty.
     """
-    if not os.path.exists(file_path):
-        return []
+    if file_path is None:
+        file_path = PASSWORDS_FILE
 
     passwords = []
 
