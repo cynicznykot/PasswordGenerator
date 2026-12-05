@@ -216,8 +216,8 @@ def generate_again() -> bool:
     """
     while True:
         user_answer = input("Do you want to generate another password? (y/n): ").lower()
-        positive = ['y', 'yes', 'yeah', 'da', 'd', 'a']
-        negative = ['n', 'no', 'not', 'net', 'nope']
+        positive = ['y', 'yes']
+        negative = ['n', 'no']
 
         if user_answer in positive:
             return True
