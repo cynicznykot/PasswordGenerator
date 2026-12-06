@@ -243,7 +243,7 @@ def show_passwords(root, theme):
 
         all_passwords.clear()
         all_passwords.extend(new_passwords)
-        
+
         for row in tree.get_children():
             tree.delete(row)
 
@@ -1012,3 +1012,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+

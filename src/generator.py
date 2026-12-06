@@ -262,6 +262,9 @@ def load_passwords_txt(file_path: str | None = None) -> list[dict]:
     if file_path is None:
         file_path = PASSWORDS_FILE
 
+    if not os.path.exists(file_path):
+        return []
+
     passwords = []
 
     with open(file_path, 'r', encoding="utf-8") as f:
