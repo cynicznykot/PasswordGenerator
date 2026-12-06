@@ -1,18 +1,19 @@
 """
-The password generator app.
+Core logic for the Password Generator application.
 
-A small application that allows you to generate a password of any complexity using a user-friendly
-graphical interface with accessible settings and save it in a convenient 'txt' file so you don't forget
-your social media passwords.
+This module provides functions for:
+- Generating cryptographically secure passwords
+- Evaluating password strength
+- Saving and loading passwords in various formats (TXT, CSV, JSON, DOCX, PDF)
 
-This module contains the core logic for generating password, evaluating their strength,
-and it's used by both the CLI and the GUI versions of the application.
+It is used by both the CLI and GUI versions of the application.
 """
+
 import json
 from typing import TypedDict
 from secrets import choice
 from docx import Document
-from reportlab.lib.pagesizes import A4, landscape
+from reportlab.lib.pagesizes import A4
 from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer
 from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet
@@ -22,9 +23,33 @@ import os
 import csv
 
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PASSWORDS_FILE = os.path.join(BASE_DIR, "passwords.txt")
-SETTINGS_FILE = os.path.join(BASE_DIR, "settings.json")
+def get_app_data_dir() -> str:
+    """
+    Return the path to the application data directory.
+
+    The directory is platform-dependent:
+    - Windows: %APPDATA%/PasswordGenerator
+    - Linux/macOS: ~/.config/PasswordGenerator
+
+    The directory is created if it does not exist.
+
+    Returns:
+        Absolute path to the application data directory.
+    """
+    if os.name == 'nt':
+        base = os.getenv('APPDATA')
+    else:
+        base = os.path.expanduser("~/.config")
+
+    app_dir = os.path.join(base, "PasswordGenerator")
+    os.makedirs(app_dir, exist_ok=True)
+    return app_dir
+
+
+APP_DATA_DIR = get_app_data_dir()
+PASSWORDS_FILE = os.path.join(APP_DATA_DIR, "passwords.txt")
+SETTINGS_FILE = os.path.join(APP_DATA_DIR, "settings.json")
+SYMBOLS = string.punctuation
 
 
 # ===============================================================================================
@@ -32,12 +57,12 @@ SETTINGS_FILE = os.path.join(BASE_DIR, "settings.json")
 # ===============================================================================================
 
 
-def greed():
+def show_welcome() -> None:
     """
-    Display welcome message.
+    Display the welcome message for the CLI version.
 
-    Shows a formatted welcome screen with emojis and explains the goal
-    of the game. Includes short pauses for better user experience.
+    Prints a formatted greeting explaining the purpose of the application
+    and the allowed password length range.
     """
     print("\n" + "=" * 50)
     print("🔑 Welcome to the 'Personal Password Generator'!")
@@ -49,13 +74,19 @@ def greed():
           "your needs!")
 
 
-def get_number(prompt):
+def get_number(prompt: str) -> int:
     """
-       Get a valid integer from the user.
+    Prompt the user for an integer within the valid range.
 
-       Continuously prompts the user until a valid integer is entered.
-       Handles ValueError exceptions and displays an error message.
-       """
+    Repeatedly asks for input until a valid integer between 16 and 64
+    is entered. Handles non-integer input gracefully.
+
+    Args:
+        prompt: The text displayed to the user before input.
+
+    Returns:
+        A valid integer in the range [16, 64].
+    """
     while True:
         try:
             user_length = int(input(prompt))
@@ -65,7 +96,7 @@ def get_number(prompt):
                 continue
             if user_length > 64:
                 print("⚠️ Warning! The password is too long!")
-                print("🛡️ The password must be at least 64 characters long!")
+                print("🛡️ The password must be no more than 64 characters long!")
                 continue
             return user_length
         except ValueError:
@@ -77,12 +108,12 @@ def get_number(prompt):
 # ==============================================================================================
 
 
-def get_character_options():
+def get_character_options() -> tuple[bool, bool, bool]:
     """
-    Get password complexity settings from the user
-    based on the presence of letters, numbers, and symbols.
+    Ask the user which character types to include in the password.
 
-    Returns data for creating a password.
+    Returns:
+        A tuple of three booleans: (use_letters, use_digits, use_symbols).
     """
     user_letters = input("Include letters? (y/n): ").lower() == 'y'
     user_digits = input("Include digits? (y/n): ").lower() == 'y'
@@ -90,11 +121,22 @@ def get_character_options():
     return user_letters, user_digits, user_symbols
 
 
-def build_character_pool(user_letters, user_digits, user_symbols):
+def build_character_pool(
+        user_letters: bool,
+        user_digits: bool,
+        user_symbols: bool
+) -> str:
     """
-    Build a character pool based on user preferences.
+    Build a string of allowed characters based on user preferences.
 
-    Returns a string containing allowed characters for password generation.
+    Args:
+        user_letters: Whether to include ASCII letters (a-z, A-Z).
+        user_digits: Whether to include digits (0-9).
+        user_symbols: Whether to include punctuation symbols.
+
+    Returns:
+        A string containing all allowed characters.
+        Empty string if no character type were selected.
     """
     characters = ""
     if user_letters:
@@ -102,16 +144,22 @@ def build_character_pool(user_letters, user_digits, user_symbols):
     if user_digits:
         characters += string.digits
     if user_symbols:
-        characters += string.punctuation
+        characters += SYMBOLS
     return characters
 
 
-def generate_password(length, character_pool):
+def generate_password(length: int, character_pool: str) -> str | None:
     """
-    Generate a password based on the entered data.
+    Generate a cryptographically secure password.
 
-    Generation will not occur if the user has not previously
-    selected password settings (no letters, numbers, or symbols).
+    Uses 'secrets.choice' to select characters randomly from the pool.
+
+    Args:
+        length: Desired password length.
+        character_pool: String of allowed characters.
+
+    Returns:
+        A generated password string, or None if the character pool is empty.
     """
     if not character_pool:
         print("❌ Error! No characters selected!")
@@ -119,12 +167,19 @@ def generate_password(length, character_pool):
     return "".join(choice(character_pool) for _ in range(length))
 
 
-def check_strength(password):
+def check_strength(password: str) -> str:
     """
-    Password strength check based on input data.
-    Total password length, including presence of letters,
-    numbers, and symbols.
+    Evaluate the strength of a password.
 
+    The score is based on:
+    - Length (16-29 -> +1, 30+ -> +2)
+    - Presence of lowercase, uppercase, digits, and symbols (each +1)
+
+    Args:
+        password: The password string to evaluate.
+
+    Returns:
+        One of: "Not Safe", "Moderate", "Very Strong".
     """
     score = 0
 
@@ -141,7 +196,7 @@ def check_strength(password):
         score += 1
     if any(c.isdigit() for c in password):
         score += 1
-    if any(c in "!@#$%^&*()" for c in password):
+    if any(c in SYMBOLS for c in password):
         score += 1
 
     # Return result
@@ -153,27 +208,36 @@ def check_strength(password):
         return "Very Strong"
 
 
-def generate_again():
+def generate_again() -> bool:
     """
-    Asks the user if he wants to repeat the generation of a new password.
-    """
-    user_answer = input("Do you want to generate another password? (y/n): ").lower()
-    positive = ['y', 'yes', 'yeah', 'da', 'd', 'a']
-    negative = ['n', 'no', 'not', 'net', 'nope']
+    Ask the user whether to generate another password.
 
-    if user_answer in positive:
-        return True
-    elif user_answer in negative:
-        return False
-    else:
+    Returns:
+        True if the user wants to continue, False otherwise.
+    """
+    while True:
+        user_answer = input("Do you want to generate another password? (y/n): ").lower()
+        positive = ['y', 'yes']
+        negative = ['n', 'no']
+
+        if user_answer in positive:
+            return True
+        elif user_answer in negative:
+            return False
         print("⚠️ Please answer 'y' or 'n'!")
-        return generate_again()
 
 
-def save_passwords_txt(file_path, passwords):
+
+def save_passwords_txt(file_path: str, passwords: list[dict]) -> None:
     """
-    Save passwords to a .txt file in the format:
-    Service: ... | Login/email: ... | Password: ...
+    Save passwords to a plain text file.
+
+    Each password is written on a separate line in the format:
+    "Service: ... | Login/email: ... | Password: ..."
+
+    Args:
+        file_path: Path to the output .txt file.
+        passwords: List of dictionaries with keys "service", "login", "password".
     """
     try:
         with open(file_path, "w", encoding="utf-8") as f:
@@ -183,15 +247,20 @@ def save_passwords_txt(file_path, passwords):
         print(f"Error saving to {file_path}: {e}")
 
 
-def load_passwords_txt(file_path=PASSWORDS_FILE):
+def load_passwords_txt(file_path: str | None = None) -> list[dict]:
     """
-    Load passwords from a .txt file.
+    Load passwords from a plain text file.
 
-    Returns a list of dictionaries: [{"service": ..., "login": ..., "password": ...}]
-    Returns an empty list if the file doesn't exist of is empty.
+    Args:
+        file_path: Path to the .txt file. If None, uses the default
+            PASSWORDS_FILE path.
+
+    Returns:
+        A list of dictionaries with keys "service", "login", "password".
+        Empty list if the file does not exist or is empty.
     """
-    if not os.path.exists(file_path):
-        return []
+    if file_path is None:
+        file_path = PASSWORDS_FILE
 
     passwords = []
 
@@ -218,9 +287,13 @@ def load_passwords_txt(file_path=PASSWORDS_FILE):
     return passwords
 
 
-def save_passwords_csv(file_path, passwords):
+def save_passwords_csv(file_path: str, passwords: list[dict]) -> None:
     """
     Save passwords to a CSV file with headers: service, login, password.
+
+    Args:
+        file_path: Path to the output .csv file.
+        passwords: List of dictionaries with keys "service", "login", "password".
     """
     with open(file_path, 'w', encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=["service", "login", "password"])
@@ -228,12 +301,15 @@ def save_passwords_csv(file_path, passwords):
         writer.writerows(passwords)
 
 
-def load_passwords_csv(file_path):
+def load_passwords_csv(file_path: str) -> list[dict]:
     """
     Load passwords from a CSV file.
 
-    Expects headers: service, login, password.
-    Returns a list of dictionaries.
+    Args:
+        file_path: Path to the .csv file.
+
+    Returns:
+        A list of dictionaries with keys "service", "login", "password".
     """
     passwords = []
     with open(file_path, 'r', encoding="utf-8") as f:
@@ -247,19 +323,28 @@ def load_passwords_csv(file_path):
     return passwords
 
 
-def save_passwords_json(file_path, passwords):
+def save_passwords_json(file_path: str, passwords: list[dict]) -> None:
     """
     Save passwords to a JSON file as a list of dictionaries.
+
+    Args:
+        file_path: Path to the output .json file.
+        passwords: List of dictionaries with keys "service", "login", "password."
     """
     with open(file_path, 'w', encoding="utf-8") as f:
         json.dump(passwords, f, ensure_ascii=False, indent=4)
 
 
-def load_passwords_json(file_path):
+def load_passwords_json(file_path: str) -> list[dict]:
     """
     Load passwords from a JSON file.
 
-    Returns a list of dictionaries. Returns an empty list if the file is empty or doesn't exist.
+    Args:
+        file_path: Path to the .json file.
+
+    Returns:
+        A list of dictionaries with keys "service", "login", "password".
+        Empty list if the file does not exist or is empty.
     """
     if not os.path.exists(file_path) or os.path.getsize(file_path) == 0:
         return []
@@ -267,9 +352,13 @@ def load_passwords_json(file_path):
         return json.load(f)
 
 
-def save_passwords_docx(file_path, passwords):
+def save_passwords_docx(file_path: str, passwords: list[dict]) -> None:
     """
     Save passwords to a Word (.docx) document as a table.
+
+    Args:
+        file_path: Path to the output .docx file.
+        passwords: List of dictionaries with keys "service", "login", "password".
     """
     if not passwords:
         return
@@ -293,11 +382,17 @@ def save_passwords_docx(file_path, passwords):
     doc.save(file_path)
 
 
-def load_passwords_docx(file_path):
+def load_passwords_docx(file_path: str) -> list[dict]:
     """
     Load passwords from a Word (.docx) document.
 
-    Reads the first table in the document and converts it to a list of dictionaries.
+    Reads the first table in the document.
+
+    Args:
+        file_path: Path to the .docx file.
+
+    Returns:
+        A list of dictionaries with keys "service", "login", "password".
     """
     doc = Document(file_path)
     passwords = []
@@ -314,8 +409,14 @@ def load_passwords_docx(file_path):
     return passwords
 
 
-def save_passwords_pdf(file_path, passwords):
-    """Save passwords to a PDF file as a table."""
+def save_passwords_pdf(file_path: str, passwords: list[dict]) -> None:
+    """
+    Save passwords to a PDF file as a table.
+
+    Args:
+        file_path: Path to the output .pdf file.
+        passwords: List of dictionaries with keys "service", "login", "password".
+    """
     doc = SimpleDocTemplate(file_path, pagesize=A4, title="Saved Passwords")
 
     styles = getSampleStyleSheet()
@@ -350,11 +451,16 @@ class PasswordEntry(TypedDict):
     password: str
 
 
-def save_passwords(file_path, passwords):
+def save_passwords(file_path: str, passwords: list[PasswordEntry]) -> None:
     """
-    Save passwords to a file based on its extension.
+    Save passwords to a file, choosing the format by extension.
 
-    Supported formats: .txt, .csv, .json, .docx, .pdf.
+    Supported extensions: .txt, .csv, .json, .docx, .pdf.
+    Defaults to plain text if the extension is unknown.
+
+    Args:
+        file_path: Path to the output file.
+        passwords: List of dictionaries with keys "service", "login", "password".
     """
 
     ext = os.path.splitext(file_path)[1].lower()
@@ -371,7 +477,19 @@ def save_passwords(file_path, passwords):
         return save_passwords_txt(file_path, passwords)
 
 
-def load_passwords(file_path):
+def load_passwords(file_path: str) -> list[dict]:
+    """
+    Load passwords from a file, choosing the format by extension.
+
+    Supported extensions: .txt, .csv, .json, .docx.
+    Defaults to plain text if the extension is unknown.
+
+    Args:
+        file_path: Path to the input file.
+
+    Returns:
+        A list of dictionaries with keys "service", "login", "password".
+    """
     ext = os.path.splitext(file_path)[1].lower()
     if ext == ".csv":
         return load_passwords_csv(file_path)
@@ -383,11 +501,16 @@ def load_passwords(file_path):
         return load_passwords_txt(file_path)
 
 
-def search_passwords(passwords, query):
+def search_passwords(passwords: list[dict], query: str) -> list[dict]:
     """
-    Search passwords by service name (case-insensitive).
+    Filter passwords by service name (case-insensitive).
 
-    Returns a filtered list of dictionaries.
+    Args:
+        passwords: List of dictionaries with keys "service", "login", "password".
+        query: Substring to search for in the "service" field.
+
+    Returns:
+        A filtered list of dictionaries whose "service" contains the query.
     """
     return [p for p in passwords if query.lower() in p["service"].lower()]
 
@@ -396,15 +519,15 @@ def search_passwords(passwords, query):
 # ============================================================================================
 
 
-def main():
+def main() -> None:
     """
-    The main controller of the application.
+    Run the CLI version of the Password Generator.
 
-    Greets the user and starts the application cycle. After each cycle,
-    asks the user if they want to restart the generation.
+    Greets the user, prompts for password parameters, generates a password,
+    evaluates its strength, and asks whether to repeat.
     """
     while True:
-        greed()
+        show_welcome()
         user_length = get_number("Enter your password length: ")
 
         print("\nChoose character types: ")

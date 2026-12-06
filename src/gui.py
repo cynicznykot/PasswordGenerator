@@ -37,8 +37,8 @@ def safe_read_settings():
     This prevents crashes on Windows when the file is locked by another process.
     """
     try:
-        if os.path.exists("settings.json"):
-            with open("settings.json", "r", encoding="utf-8") as f:
+        if os.path.exists(SETTINGS_FILE):
+            with open(SETTINGS_FILE, "r", encoding="utf-8") as f:
                 return json.load(f)
     except Exception:
         pass
@@ -51,7 +51,7 @@ def safe_write_settings(data):
     """
     try:
         # Create a temporary file in the current directory
-        fd, temp_path = tempfile.mkstemp(suffix=".json", prefix="settings_", dir=os.path.dirname("."))
+        fd, temp_path = tempfile.mkstemp(suffix=".json", prefix="settings_", dir=os.path.dirname(SETTINGS_FILE))
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=4)
         shutil.move(temp_path, "settings.json")
@@ -116,7 +116,7 @@ def save_dismiss_time():
 
     data = {"last_dismissed": save_time, "app_version": APP_VERSION}
 
-    with open("settings.json", "w", encoding="utf-8") as f:
+    with open(SETTINGS_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=4)
 
 
