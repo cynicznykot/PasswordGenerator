@@ -403,6 +403,9 @@ def load_passwords_docx(file_path: str) -> list[PasswordEntry]:
     """
     doc = Document(file_path)
     passwords = []
+
+    if not doc.tables:
+        return []
     table = doc.tables[0]
 
     for row in table.rows[1:]:
