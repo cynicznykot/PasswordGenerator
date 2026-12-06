@@ -51,6 +51,10 @@ PASSWORDS_FILE = os.path.join(APP_DATA_DIR, "passwords.txt")
 SETTINGS_FILE = os.path.join(APP_DATA_DIR, "settings.json")
 SYMBOLS = string.punctuation
 
+class PasswordEntry(TypedDict):
+    service: str
+    login: str
+    password: str
 
 # ===============================================================================================
 # 1. AUXILIARY FUNCTIONS
@@ -228,7 +232,7 @@ def generate_again() -> bool:
 
 
 
-def save_passwords_txt(file_path: str, passwords: list[dict]) -> None:
+def save_passwords_txt(file_path: str, passwords: list[PasswordEntry]) -> None:
     """
     Save passwords to a plain text file.
 
@@ -247,7 +251,7 @@ def save_passwords_txt(file_path: str, passwords: list[dict]) -> None:
         print(f"Error saving to {file_path}: {e}")
 
 
-def load_passwords_txt(file_path: str | None = None) -> list[dict]:
+def load_passwords_txt(file_path: str | None = None) -> list[PasswordEntry]:
     """
     Load passwords from a plain text file.
 
@@ -290,7 +294,7 @@ def load_passwords_txt(file_path: str | None = None) -> list[dict]:
     return passwords
 
 
-def save_passwords_csv(file_path: str, passwords: list[dict]) -> None:
+def save_passwords_csv(file_path: str, passwords: list[PasswordEntry]) -> None:
     """
     Save passwords to a CSV file with headers: service, login, password.
 
@@ -304,7 +308,7 @@ def save_passwords_csv(file_path: str, passwords: list[dict]) -> None:
         writer.writerows(passwords)
 
 
-def load_passwords_csv(file_path: str) -> list[dict]:
+def load_passwords_csv(file_path: str) -> list[PasswordEntry]:
     """
     Load passwords from a CSV file.
 
@@ -326,7 +330,7 @@ def load_passwords_csv(file_path: str) -> list[dict]:
     return passwords
 
 
-def save_passwords_json(file_path: str, passwords: list[dict]) -> None:
+def save_passwords_json(file_path: str, passwords: list[PasswordEntry]) -> None:
     """
     Save passwords to a JSON file as a list of dictionaries.
 
@@ -355,7 +359,7 @@ def load_passwords_json(file_path: str) -> list[dict]:
         return json.load(f)
 
 
-def save_passwords_docx(file_path: str, passwords: list[dict]) -> None:
+def save_passwords_docx(file_path: str, passwords: list[PasswordEntry]) -> None:
     """
     Save passwords to a Word (.docx) document as a table.
 
@@ -385,7 +389,7 @@ def save_passwords_docx(file_path: str, passwords: list[dict]) -> None:
     doc.save(file_path)
 
 
-def load_passwords_docx(file_path: str) -> list[dict]:
+def load_passwords_docx(file_path: str) -> list[PasswordEntry]:
     """
     Load passwords from a Word (.docx) document.
 
@@ -412,7 +416,7 @@ def load_passwords_docx(file_path: str) -> list[dict]:
     return passwords
 
 
-def save_passwords_pdf(file_path: str, passwords: list[dict]) -> None:
+def save_passwords_pdf(file_path: str, passwords: list[PasswordEntry]) -> None:
     """
     Save passwords to a PDF file as a table.
 
@@ -447,13 +451,6 @@ def save_passwords_pdf(file_path: str, passwords: list[dict]) -> None:
     elements = [title, spacer, table]
     doc.build(elements)
 
-
-class PasswordEntry(TypedDict):
-    service: str
-    login: str
-    password: str
-
-
 def save_passwords(file_path: str, passwords: list[PasswordEntry]) -> None:
     """
     Save passwords to a file, choosing the format by extension.
@@ -480,7 +477,7 @@ def save_passwords(file_path: str, passwords: list[PasswordEntry]) -> None:
         return save_passwords_txt(file_path, passwords)
 
 
-def load_passwords(file_path: str) -> list[dict]:
+def load_passwords(file_path: str) -> list[PasswordEntry]:
     """
     Load passwords from a file, choosing the format by extension.
 
@@ -504,7 +501,7 @@ def load_passwords(file_path: str) -> list[dict]:
         return load_passwords_txt(file_path)
 
 
-def search_passwords(passwords: list[dict], query: str) -> list[dict]:
+def search_passwords(passwords: list[dict], query: str) -> list[PasswordEntry]:
     """
     Filter passwords by service name (case-insensitive).
 
