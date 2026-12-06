@@ -44,3 +44,6 @@ logs/
 *.bak
 *.swp
 *.swo
+
+settings.json
+src/settings.json
