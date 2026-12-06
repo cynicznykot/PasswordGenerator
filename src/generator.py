@@ -232,7 +232,7 @@ def generate_again() -> bool:
 
 
 
-def save_passwords_txt(file_path: str, passwords: list[PasswordEntry]) -> None:
+def save_passwords_txt(file_path: str, passwords: list[PasswordEntry], append: bool = False) -> None:
     """
     Save passwords to a plain text file.
 
@@ -243,8 +243,9 @@ def save_passwords_txt(file_path: str, passwords: list[PasswordEntry]) -> None:
         file_path: Path to the output .txt file.
         passwords: List of dictionaries with keys "service", "login", "password".
     """
+    mode = 'a' if append else 'w'
     try:
-        with open(file_path, "w", encoding="utf-8") as f:
+        with open(file_path, mode, encoding="utf-8") as f:
             for p in passwords:
                 f.write(f"Service: {p['service']} | Login/email: {p['login']} | Password: {p['password']}\n")
     except Exception as e:
@@ -454,7 +455,7 @@ def save_passwords_pdf(file_path: str, passwords: list[PasswordEntry]) -> None:
     elements = [title, spacer, table]
     doc.build(elements)
 
-def save_passwords(file_path: str, passwords: list[PasswordEntry]) -> None:
+def save_passwords(file_path: str, passwords: list[PasswordEntry], append: bool = False) -> None:
     """
     Save passwords to a file, choosing the format by extension.
 
@@ -464,6 +465,8 @@ def save_passwords(file_path: str, passwords: list[PasswordEntry]) -> None:
     Args:
         file_path: Path to the output file.
         passwords: List of dictionaries with keys "service", "login", "password".
+        append: If True, append to the file instead of overwriting it.
+            Only applies to .txt files. Other formats are always overwritten.
     """
 
     ext = os.path.splitext(file_path)[1].lower()
@@ -477,7 +480,7 @@ def save_passwords(file_path: str, passwords: list[PasswordEntry]) -> None:
     elif ext == ".pdf":
         return save_passwords_pdf(file_path, passwords)
     else:
-        return save_passwords_txt(file_path, passwords)
+        return save_passwords_txt(file_path, passwords, append)
 
 
 def load_passwords(file_path: str) -> list[PasswordEntry]:
