@@ -9,6 +9,7 @@ This module contains the core logic for generating password, evaluating their st
 and it's used by both the CLI and the GUI versions of the application.
 """
 import json
+from typing import TypedDict
 from secrets import choice
 from docx import Document
 from reportlab.lib.pagesizes import A4, landscape
@@ -341,6 +342,12 @@ def save_passwords_pdf(file_path, passwords):
 
     elements = [title, spacer, table]
     doc.build(elements)
+
+
+class PasswordEntry(TypedDict):
+    service: str
+    login: str
+    password: str
 
 
 def save_passwords(file_path, passwords):
