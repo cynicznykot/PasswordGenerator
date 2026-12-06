@@ -551,11 +551,3 @@ def main() -> None:
             for _ in range(3):
                 time.sleep(1)
                 print(".", end="", flush=True)
-
-
-# If you want to run the code directly, uncomment the lines below.
-# In this case, you will not have access to the graphical interface,
-# its settings, or the file-saving feature.
-
-# if __name__ == "__main__":
-#     main()
