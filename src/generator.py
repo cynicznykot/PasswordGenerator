@@ -507,19 +507,6 @@ def load_passwords(file_path: str) -> list[PasswordEntry]:
         return load_passwords_txt(file_path)
 
 
-def search_passwords(passwords: list[dict], query: str) -> list[PasswordEntry]:
-    """
-    Filter passwords by service name (case-insensitive).
-
-    Args:
-        passwords: List of dictionaries with keys "service", "login", "password".
-        query: Substring to search for in the "service" field.
-
-    Returns:
-        A filtered list of dictionaries whose "service" contains the query.
-    """
-    return [p for p in passwords if query.lower() in p["service"].lower()]
-
 # ============================================================================================
 # 3. MAIN FUNC
 # ============================================================================================
