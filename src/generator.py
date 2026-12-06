@@ -455,6 +455,14 @@ def save_passwords_pdf(file_path: str, passwords: list[PasswordEntry]) -> None:
     elements = [title, spacer, table]
     doc.build(elements)
 
+SAVE_HANDLERS = {
+    ".csv": save_passwords_csv,
+    ".json": save_passwords_json,
+    ".txt": save_passwords_txt,
+    ".docx": save_passwords_docx,
+    ".pdf": save_passwords_pdf
+}
+
 def save_passwords(file_path: str, passwords: list[PasswordEntry], append: bool = False) -> None:
     """
     Save passwords to a file, choosing the format by extension.
@@ -471,16 +479,8 @@ def save_passwords(file_path: str, passwords: list[PasswordEntry], append: bool 
 
     ext = os.path.splitext(file_path)[1].lower()
 
-    if ext == ".csv":
-        return save_passwords_csv(file_path, passwords)
-    elif ext == ".json":
-        return save_passwords_json(file_path, passwords)
-    elif ext == ".docx":
-        return save_passwords_docx(file_path, passwords)
-    elif ext == ".pdf":
-        return save_passwords_pdf(file_path, passwords)
-    else:
-        return save_passwords_txt(file_path, passwords, append)
+    handler = SAVE_HANDLERS.get(ext, save_passwords_txt)
+    handler(file_path, passwords)
 
 
 def load_passwords(file_path: str) -> list[PasswordEntry]:
