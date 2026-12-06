@@ -242,14 +242,14 @@ def save_passwords_txt(file_path: str, passwords: list[PasswordEntry], append: b
     Args:
         file_path: Path to the output .txt file.
         passwords: List of dictionaries with keys "service", "login", "password".
+
+    Raises:
+        OBError: If the file cannot be written (e.g., permission denied).
     """
     mode = 'a' if append else 'w'
-    try:
-        with open(file_path, mode, encoding="utf-8") as f:
-            for p in passwords:
-                f.write(f"Service: {p['service']} | Login/email: {p['login']} | Password: {p['password']}\n")
-    except Exception as e:
-        print(f"Error saving to {file_path}: {e}")
+    with open(file_path, mode, encoding="utf-8") as f:
+        for p in passwords:
+            f.write(f"Service: {p['service']} | Login/email: {p['login']} | Password: {p['password']}\n")
 
 
 def load_passwords_txt(file_path: str | None = None) -> list[PasswordEntry]:
