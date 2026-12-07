@@ -252,7 +252,8 @@ def save_passwords_txt(file_path: str, passwords: list[PasswordEntry], append: b
         passwords: List of dictionaries with keys "service", "login", "password".
 
     Raises:
-        OBError: If the file cannot be written (e.g., permission denied).
+        OSError: If the file cannot be written (e.g., permission denied,
+            invalid path, or disk full).
     """
     mode = 'a' if append else 'w'
     with open(file_path, mode, encoding="utf-8") as f:
@@ -463,6 +464,7 @@ def save_passwords_pdf(file_path: str, passwords: list[PasswordEntry]) -> None:
     elements = [title, spacer, table]
     doc.build(elements)
 
+
 SAVE_HANDLERS = {
     ".csv": save_passwords_csv,
     ".json": save_passwords_json,
@@ -470,6 +472,7 @@ SAVE_HANDLERS = {
     ".docx": save_passwords_docx,
     ".pdf": save_passwords_pdf
 }
+
 
 def save_passwords(file_path: str, passwords: list[PasswordEntry], append: bool = False) -> None:
     """
@@ -484,11 +487,12 @@ def save_passwords(file_path: str, passwords: list[PasswordEntry], append: bool 
         append: If True, append to the file instead of overwriting it.
             Only applies to .txt files. Other formats are always overwritten.
     """
-
     ext = os.path.splitext(file_path)[1].lower()
 
-    handler = SAVE_HANDLERS.get(ext, save_passwords_txt)
-    handler(file_path, passwords)
+    if ext == ".txt" or ext not in SAVE_HANDLERS:
+        save_passwords_txt(file_path, passwords, append)
+    else:
+        SAVE_HANDLERS[ext](file_path, passwords)
 
 
 def load_passwords(file_path: str) -> list[PasswordEntry]:
