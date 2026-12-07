@@ -164,7 +164,15 @@ def generate_password(length: int, character_pool: str) -> str | None:
         character_pool: String of allowed characters.
 
     Returns:
-        A generated password string, or None if the character pool is empty.
+        A generated password string, or None if the character pool is empty
+        Callers must check for None before using the result (e.g., passing it
+        to check_strength, which would raise TypeError on None).
+
+    Note:
+        If the pool is empty, this function prints an error message and
+        returns None instead of raising an exception. This is intentional
+        for CLI compatibility, but GUI callers may prefer to validate the
+        pool before calling.
     """
     if not character_pool:
         print("❌ Error! No characters selected!")
