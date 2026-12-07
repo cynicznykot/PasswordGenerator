@@ -186,7 +186,12 @@ def show_passwords(root, theme):
     save_password_file_path(file_path)
 
     # Load passwords from the selected file
-    all_passwords = load_passwords(file_path)
+    try:
+        all_passwords = load_passwords(file_path)
+    except ValueError as e:
+        messagebox.showerror('Error', str(e), parent=win)
+        win.destroy()
+        return
 
     if not all_passwords:
         tk.Label(win, text="No passwords found.", font=('Arial', 14)).pack(pady=20)
@@ -235,7 +240,11 @@ def show_passwords(root, theme):
 
         file_path_var[0] = new_path
 
-        new_passwords = load_passwords(new_path)
+        try:
+            new_passwords = load_passwords(new_path)
+        except ValueError as e:
+            messagebox.showerror('Error', str(e), parent=win)
+            return
 
         if not new_passwords:
             messagebox.showinfo("Open File", "No passwords found in file", parent=win)
