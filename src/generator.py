@@ -96,7 +96,7 @@ def get_number(prompt: str) -> int:
         try:
             user_length = int(input(prompt))
             if user_length < 16:
-                print("⚠️ Warning! The your password is too short!")
+                print("⚠️ Warning! Your password is too short!")
                 print("🛡️ The password must be at least 16 characters long!")
                 continue
             if user_length > 64:
@@ -141,7 +141,7 @@ def build_character_pool(
 
     Returns:
         A string containing all allowed characters.
-        Empty string if no character type were selected.
+        Empty string if no character types were selected.
     """
     characters = ""
     if user_letters:
@@ -337,7 +337,7 @@ def save_passwords_json(file_path: str, passwords: list[PasswordEntry]) -> None:
 
     Args:
         file_path: Path to the output .json file.
-        passwords: List of dictionaries with keys "service", "login", "password."
+        passwords: List of dictionaries with keys "service", "login", "password"
     """
     with open(file_path, 'w', encoding="utf-8") as f:
         json.dump(passwords, f, ensure_ascii=False, indent=4)
