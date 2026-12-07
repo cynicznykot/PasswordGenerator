@@ -51,6 +51,7 @@ PASSWORDS_FILE = os.path.join(APP_DATA_DIR, "passwords.txt")
 SETTINGS_FILE = os.path.join(APP_DATA_DIR, "settings.json")
 SYMBOLS = string.punctuation
 
+
 class PasswordEntry(TypedDict):
     service: str
     login: str
@@ -229,7 +230,6 @@ def generate_again() -> bool:
         elif user_answer in negative:
             return False
         print("⚠️ Please answer 'y' or 'n'!")
-
 
 
 def save_passwords_txt(file_path: str, passwords: list[PasswordEntry], append: bool = False) -> None:
