@@ -57,6 +57,7 @@ class PasswordEntry(TypedDict):
     login: str
     password: str
 
+
 # ===============================================================================================
 # 1. AUXILIARY FUNCTIONS
 # ===============================================================================================
@@ -164,7 +165,7 @@ def generate_password(length: int, character_pool: str) -> str | None:
         character_pool: String of allowed characters.
 
     Returns:
-        A generated password string, or None if the character pool is empty
+        A generated password string, or None if the character pool is empty.
         Callers must check for None before using the result (e.g., passing it
         to check_strength, which would raise TypeError on None).
 
@@ -346,7 +347,7 @@ def save_passwords_json(file_path: str, passwords: list[PasswordEntry]) -> None:
 
     Args:
         file_path: Path to the output .json file.
-        passwords: List of dictionaries with keys "service", "login", "password"
+        passwords: List of dictionaries with keys "service", "login", "password".
     """
     with open(file_path, 'w', encoding="utf-8") as f:
         json.dump(passwords, f, ensure_ascii=False, indent=4)

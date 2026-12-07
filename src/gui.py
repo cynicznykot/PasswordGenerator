@@ -505,7 +505,7 @@ def import_passwords(root):
     except ValueError as e:
         messagebox.showerror('Error', str(e), parent=win)
         return
-    
+
     if not imported:
         messagebox.showinfo("Import", "No passwords found in file.", parent=root)
         return
