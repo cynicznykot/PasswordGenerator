@@ -500,8 +500,12 @@ def import_passwords(root):
     if not file_path:
         return
 
-    imported = load_passwords(file_path)
-
+    try:
+        imported = load_passwords(file_path)
+    except ValueError as e:
+        messagebox.showerror('Error', str(e), parent=win)
+        return
+    
     if not imported:
         messagebox.showinfo("Import", "No passwords found in file.", parent=root)
         return
