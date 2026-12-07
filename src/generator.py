@@ -352,7 +352,7 @@ def save_passwords_json(file_path: str, passwords: list[PasswordEntry]) -> None:
         json.dump(passwords, f, ensure_ascii=False, indent=4)
 
 
-def load_passwords_json(file_path: str) -> list[dict]:
+def load_passwords_json(file_path: str) -> list[PasswordEntry]:
     """
     Load passwords from a JSON file.
 
@@ -507,6 +507,10 @@ def load_passwords(file_path: str) -> list[PasswordEntry]:
 
     Returns:
         A list of dictionaries with keys "service", "login", "password".
+
+    Raises:
+        ValueError: If the file extension is .pdf (PDF is not supported
+            for reading) or if the file cannot be parsed.
     """
     ext = os.path.splitext(file_path)[1].lower()
     if ext == ".csv":
@@ -515,6 +519,8 @@ def load_passwords(file_path: str) -> list[PasswordEntry]:
         return load_passwords_json(file_path)
     elif ext == ".docx":
         return load_passwords_docx(file_path)
+    elif ext == ".pdf":
+        raise ValueError("PDF files are not supported for reading passwords")
     else:
         return load_passwords_txt(file_path)
 
