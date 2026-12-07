@@ -551,6 +551,9 @@ def main() -> None:
             continue
 
         user_password = generate_password(user_length, character_pool)
+        if user_password is None:
+            print("❌ Failed to generate password.")
+            continue
 
         print("\n" + "=" * 50)
         print(f"✅ Your generated password: {user_password}")
