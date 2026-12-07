@@ -485,7 +485,8 @@ def save_passwords(file_path: str, passwords: list[PasswordEntry], append: bool 
         file_path: Path to the output file.
         passwords: List of dictionaries with keys "service", "login", "password".
         append: If True, append to the file instead of overwriting it.
-            Only applies to .txt files. Other formats are always overwritten.
+            Only applies to .txt files and unknown extensions (which default
+            to .txt). Other formats are always overwritten.
     """
     ext = os.path.splitext(file_path)[1].lower()
 
