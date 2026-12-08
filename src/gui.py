@@ -228,7 +228,11 @@ def show_passwords(root, theme):
     strength_combo.pack(side='left', padx=5)
 
     def open_new_file():
-        """Open a new passwords file and refresh the table."""
+        """Open a new passwords file and refresh the table.
+
+        Updates file_path_var[0] and all_passwords, and saves the new path
+        to settings.
+        """
         nonlocal all_passwords
 
         new_path = filedialog.askopenfilename(
@@ -273,6 +277,9 @@ def show_passwords(root, theme):
         messagebox.showinfo("Open File", f"✅ Loaded {len(all_passwords)} passwords", parent=win)
 
     def filter_passwords():
+        """
+        Filter the table by service name and password strength.
+        """
         query = search_entry.get().strip().lower()
         strength_filter = strength_var.get()
 
