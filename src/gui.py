@@ -503,7 +503,7 @@ def import_passwords(root):
     try:
         imported = load_passwords(file_path)
     except ValueError as e:
-        messagebox.showerror('Error', str(e), parent=win)
+        messagebox.showerror('Error', str(e), parent=root)
         return
 
     if not imported:
@@ -864,7 +864,12 @@ def main():
 
         save_password_file_path(file_path)
 
-        existing = load_passwords(file_path) if os.path.exists(file_path) else []
+        try:
+            existing = load_passwords(file_path) if os.path.exists(file_path) else []
+        except ValueError as e:
+            messagebox.showerror('Error', str(e), parent=root)
+            return
+
         existing.append({
             "service": service,
             "login": login,
