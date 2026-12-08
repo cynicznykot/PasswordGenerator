@@ -54,7 +54,7 @@ def safe_write_settings(data):
         fd, temp_path = tempfile.mkstemp(suffix=".json", prefix="settings_", dir=os.path.dirname(SETTINGS_FILE))
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=4)
-        shutil.move(temp_path, "settings.json")
+        shutil.move(temp_path, SETTINGS_FILE)
     except Exception:
         pass
 
