@@ -417,8 +417,11 @@ def edit_password(tree, file_path, parent_window):
         if not new_service or not new_login or not new_password:
             messagebox.showwarning("Error", "All fields are required.", parent=parent_window)
             return
-
-        all_passwords = load_passwords(file_path)
+        try:
+            all_passwords = load_passwords(file_path)
+        except ValueError as e:
+            messagebox.showerror('Error', str(e), parent=parent_window)
+            return
 
         for p in all_passwords:
             if p["service"] == old_service and p["login"] == old_login and p["password"] == old_password:
@@ -554,7 +557,11 @@ def delete_selected_password(tree, file_path, parent_window):
         return
 
     # Reload passwords, filter out the selected one and save
-    all_passwords = load_passwords(file_path)
+    try:
+        all_passwords = load_passwords(file_path)
+    except ValueError as e:
+        messagebox.showerror('Error', str(e), parent=parent_window)
+        return
 
     # Filter all passwords
     new_passwords = [
