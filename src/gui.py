@@ -623,10 +623,12 @@ def load_password_file_path():
                 content = f.read().strip()
                 if content:
                     data = json.loads(content)
+                    if content:
+                        data = json.loads(content)
                         return data.get("passwords_file")
-            except (json.JSONDecodeError, ValueError):
-                return None
-        return None
+        except (json.JSONDecodeError, ValueError):
+            return None
+    return None
 
 
 def copy_selected_password(tree, parent_window, root):
