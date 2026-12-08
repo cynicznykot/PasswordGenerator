@@ -175,7 +175,15 @@ def show_passwords(root, theme):
     if not file_path:
         file_path = filedialog.askopenfilename(
             title="Select passwords file",
-            filetypes=[("Text files", "*.txt"), ("All files", "*.*")]
+            filetypes=[
+                ("All supported", "*.txt *.csv *.json *.docx *.pdf"),
+                ("Text files", "*.txt"),
+                ("CSV files", "*.csv"),
+                ("JSON files", "*.json"),
+                ("Word files", "*.docx"),
+                ("PDF files", "*.pdf"),
+                ("All files", "*.*")
+            ]
         )
 
     if not file_path:
