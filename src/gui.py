@@ -627,40 +627,6 @@ def copy_selected_password(tree, parent_window, root):
         root.clipboard_append(values[2])
         messagebox.showinfo("Copied", "Password copied to clipboard!", parent=parent_window)
 
-    def open_new_file(tree, parent_window):
-        """Open a new passwords file refresh the table."""
-        file_path = filedialog.askopenfilename(
-            title="Select passwords file",
-            filetypes=[
-                ("All supported", "*.txt *.csv *.json *.docx *.pdf"),
-                ("Text files", "*.txt"),
-                ("CSV files", "*.csv"),
-                ("JSON files", "*.json"),
-                ("Word file", "*.docx"),
-                ("PDF files", "*.pdf")
-            ],
-            parent=parent_window
-        )
-
-        if not file_path:
-            return
-
-        all_passwords = load_passwords(file_path)
-
-        if not all_passwords:
-            messagebox.showinfo("Open file", "No passwords found in file.", parent=parent_window)
-            return
-
-        for row in tree.get_children():
-            tree.delete(row)
-
-        for p in all_passwords:
-            tree.insert("", "end", values=(p["service"], p["login"], p["password"]))
-
-        save_password_file_path(file_path)
-
-        messagebox.showinfo("Open file", f"✅ Loade {len(all_passwords)} passwords.", parent=parent_window)
-
 
 def main():
     """Initialize the main application window and run the Tkinter event loop."""
