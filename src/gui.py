@@ -141,8 +141,9 @@ def show_passwords(root, theme):
     """
     Open a new window displaying all saved passwords.
 
-    - Prompts the user to select a file (if not remembered)
-    - Displays passwords in a table with search and delete functionality
+    Args:
+        root: The parent Tkinter window.
+        theme: Current theme ('light' or 'dark').
     """
     win = tk.Toplevel(root)
     win.title("Your Passwords")
@@ -191,7 +192,7 @@ def show_passwords(root, theme):
         return  # User canceled
 
     # Save the selected path for future use
-    save_password_file_path(file_path)
+    save_password_file_path(file_path_var[0])
 
     # Load passwords from the selected file
     try:
