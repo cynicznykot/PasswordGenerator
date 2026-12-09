@@ -191,8 +191,10 @@ def show_passwords(root, theme):
         win.destroy()
         return  # User canceled
 
+    file_path_var[0] = file_path
+
     # Save the selected path for future use
-    save_password_file_path(file_path_var[0])
+    save_password_file_path(file_path)
 
     # Load passwords from the selected file
     try:
