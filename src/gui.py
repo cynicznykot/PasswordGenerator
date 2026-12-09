@@ -29,12 +29,15 @@ from src.generator import SETTINGS_FILE
 from src.config import APP_VERSION, GITHUB_API_URL
 
 
-def safe_read_settings():
+def safe_read_settings() -> dict:
     """
     Safely read settings from settings.json.
 
-    Return an empty dict if the file doesn't exist or cannot be read.
-    This prevents crashes on Windows when the file is locked by another process.
+    Uses:
+        SETTINGS_FILE (from src.generator) - path to the settings file.
+
+    Returns:
+        A dictionary with settings, or an empty dict on failure.
     """
     try:
         if os.path.exists(SETTINGS_FILE):
@@ -45,9 +48,15 @@ def safe_read_settings():
     return {}
 
 
-def safe_write_settings(data):
+def safe_write_settings(data: dict) -> None:
     """
-    Safely write settings to settings.json using a temporary file.
+    Safely write settings to settings.json using a temporary file
+
+    Uses:
+        SETTINGS_FILE (from src.generator) - Path to the settings file.
+
+    Args:
+        data: Dictionary with settings to save.
     """
     try:
         # Create a temporary file in the current directory
