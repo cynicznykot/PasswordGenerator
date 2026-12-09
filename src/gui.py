@@ -68,14 +68,19 @@ def safe_write_settings(data: dict) -> None:
         pass
 
 
-def check_for_updates():
+def check_for_updates() -> None:
     """
     Check for new versions on GitHub.
 
-    - Reads the last dismissed timestamp from settings.json
-    - If less than 24 hours have passed, skip the check
-    - Otherwise, fetches the latest release from GitHub API
-    - Shows a notification if a new version is available
+    Uses:
+        APP_VERSION, GITHUB_API_URL (from src.config).
+        sate_read_settings, safe_write_settings - for reading/writing settings.
+
+    Behavior:
+        - Reads the last dismissed timestamp from settings.json
+        - If less than 24 hours have passed, skip the check
+        - Otherwise, fetches the latest release from GitHub API
+        - Shows a notification if a new version is available
     """
     data = safe_read_settings()
 
