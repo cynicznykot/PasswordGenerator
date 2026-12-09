@@ -123,8 +123,15 @@ def check_for_updates() -> None:
         pass
 
 
-def save_dismiss_time():
-    """Save the current time app version to settings.json."""
+def save_dismiss_time() -> None:
+    """
+    Save the current time app version to settings.json.
+
+    Uses:
+        SETTINGS_FILE (from src.generator) - path to the settings file.
+        APP_VERSION (from src.config) - current app version.
+        datetime.now - to get current time.
+    """
     now_time = datetime.now()
     save_time = now_time.strftime("%Y-%m-%d %H:%M:%S")
 
