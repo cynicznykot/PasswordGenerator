@@ -141,8 +141,20 @@ def save_dismiss_time() -> None:
         json.dump(data, f, ensure_ascii=False, indent=4)
 
 
-def sort_treeview(tree, col, reverse):
-    """Sort treeview by column and update header indicators."""
+def sort_treeview(tree: ttk.Treeview, col: str, reverse: bool) -> None:
+    """
+    Sort treeview by column and update header indicators.
+
+    Uses:
+        tree.set - to read cell values.
+        tree.move - to reorder rows.
+        tree.heading - to update header text and command.
+
+    Args:
+        tree: The Treeview widget to sort.
+        col: Column name ('Service', 'Login', or 'Password').
+        reverse: if True, sort in descending order.
+    """
     for c in ("Service", "Login", "Password"):
         tree.heading(col, text=c)
 
