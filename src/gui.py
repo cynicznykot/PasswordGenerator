@@ -265,6 +265,7 @@ def show_passwords(root, theme):
             messagebox.showinfo("Open File", "No passwords found in file", parent=win)
             return
 
+        file_path_var[0] = new_path
         all_passwords.clear()
         all_passwords.extend(new_passwords)
 
@@ -361,7 +362,7 @@ def show_passwords(root, theme):
     scroll_x.pack(fill='x', padx=(0, 10))
     scroll_y.pack(side='right', fill='y')
 
-    tree.bind("<Double-1>", lambda event: edit_password(tree, file_path, win))
+    tree.bind("<Double-1>", lambda event: edit_password(tree, file_path_var[0], win))
 
     # --- Action buttons ---
     btn_frame = ttk.Frame(win)
@@ -374,7 +375,7 @@ def show_passwords(root, theme):
     export_btn = ttk.Button(
         btn_frame,
         text="📤 Export",
-        command=lambda: export_passwords(tree, file_path, win)
+        command=lambda: export_passwords(tree, file_path_var[0], win)
     )
     export_btn.pack(side='left', padx=5)
 
@@ -594,7 +595,7 @@ def delete_selected_password(tree, file_path, parent_window):
     tree.delete(selected[0])
 
 
-def save_password_file_path(path):
+def save_password_file_path(new_path):
     """
     Save the path to the password file in settings.json.
     """
@@ -608,7 +609,7 @@ def save_password_file_path(path):
         except (json.JSONDecodeError, ValueError):
             data = {}
 
-        data["passwords_file"] = path
+        data["passwords_file"] = new_path
 
         with open(SETTINGS_FILE, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=4)
