@@ -330,9 +330,16 @@ def show_passwords(root: tk.Tk, theme: str) -> None:
 
         messagebox.showinfo("Open File", f"✅ Loaded {len(all_passwords)} passwords", parent=win)
 
-    def filter_passwords():
+    def filter_passwords() -> None:
         """
         Filter the table by service name and password strength.
+
+        Uses:
+            search_entry - to get the search query.
+            strength_var - to get the strength filter.
+            all_passwords - source data.
+            check_strength - to compute strength.
+            tree - to refresh table rows.
         """
         query = search_entry.get().strip().lower()
         strength_filter = strength_var.get()
