@@ -170,9 +170,18 @@ def sort_treeview(tree: ttk.Treeview, col: str, reverse: bool) -> None:
     tree.heading(col, command=lambda: sort_treeview(tree, col, not reverse))
 
 
-def show_passwords(root, theme):
+def show_passwords(root: tk.Tk, theme: str) -> None:
     """
     Open a new window displaying all saved passwords.
+
+    Uses:
+        load_password_file_path - to get the last used file path.
+        save_password_file_path - to persist the selected path.
+        load_passwords - to load passwords from the file.
+        check_strength - to filter by strength.
+        sort_treeview, edit_password, delete_selected_password,
+        export_passwords, copy_selected_password - for actions.
+        messagebox - for error/info dialogs.
 
     Args:
         root: The parent Tkinter window.
