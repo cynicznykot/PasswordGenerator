@@ -471,7 +471,22 @@ def show_passwords(root: tk.Tk, theme: str) -> None:
     open_btn.pack(side='left', padx=5)
 
 
-def edit_password(tree, file_path, parent_window):
+def edit_password(tree: ttk.Treeview, file_path: str, parent_window: tk.Toplevel) -> None:
+    """
+    Open a dialog to edit the selected password.
+
+    Uses:
+        tree.selection - to get the selected row.
+        load_passwords - to load current passwords.
+        save_passwords - to save updated passwords.
+        tree.item - to update the edited row.
+        messagebox - for error/success dialogs.
+
+    Args:
+        tree: The Treeview widget containing passwords.
+        file_path: Path to the passwords file.
+        parent_window: The parent window for the dialog.
+    """
     selected = tree.selection()
     if not selected:
         return
