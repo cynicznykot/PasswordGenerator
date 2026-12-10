@@ -271,11 +271,20 @@ def show_passwords(root: tk.Tk, theme: str) -> None:
     )
     strength_combo.pack(side='left', padx=5)
 
-    def open_new_file():
-        """Open a new passwords file and refresh the table.
+    def open_new_file() -> None:
+        """
+        Open a new passwords file and refresh the table.
 
-        Updates file_path_var[0] and all_passwords, and saves the new path
-        to settings.
+        Uses:
+            load_passwords - to load passwords from the new file.
+            file_path_var - updated only after successful load.
+            all_passwords - cleared and extended with new data.
+            tree - to refresh table rows.
+            save_password_file_path - to save the new path.
+            messagebox - for error/info dialogs.
+
+        Updates:
+            file_path_var[0], all_passwords, tree rows.
         """
         nonlocal all_passwords
 
