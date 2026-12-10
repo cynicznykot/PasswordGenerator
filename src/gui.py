@@ -363,8 +363,16 @@ def show_passwords(root: tk.Tk, theme: str) -> None:
     search_entry.bind("<KeyRelease>", lambda event: filter_passwords())
     strength_combo.bind("<<ComboboxSelected>>", lambda event: filter_passwords())
 
-    def on_tree_mousewheel(event):
-        """Scroll treeview with mouse wheel (cross-platform)."""
+    def on_tree_mousewheel(event: tk.Event) -> None:
+        """
+        Scroll treeview with mouse wheel (cross-platform).
+
+        Uses:
+            tree.yview_scroll - to scroll vertically.
+
+        Args:
+            event: The mouse wheel event.
+        """
         if hasattr(event, 'delta') and event.delta != 0:
             tree.yview_scroll(-1 if event.delta > 0 else 1, "units")
         elif event.num == 4:
@@ -372,8 +380,16 @@ def show_passwords(root: tk.Tk, theme: str) -> None:
         elif event.num == 5:
             tree.yview_scroll(1, "units")
 
-    def on_scroll_x_mousewheel(event):
-        """Scroll horizontally when mouse is over the horizontal scrollbar."""
+    def on_scroll_x_mousewheel(event: tk.Event) -> None:
+        """
+        Scroll horizontally when mouse is over the horizontal scrollbar.
+
+        Uses:
+            tree.xview_scroll - to scroll horizontally.
+
+        Args:
+            event: The mouse wheel event.
+        """
         if hasattr(event, 'delta') and event.delta != 0:
             tree.xview_scroll(-5 if event.delta > 0 else 5, "units")
         elif event.num == 4:
