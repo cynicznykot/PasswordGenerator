@@ -724,9 +724,17 @@ def delete_selected_password(tree: ttk.Treeview, file_path: str, parent_window: 
     tree.delete(selected[0])
 
 
-def save_password_file_path(new_path):
+def save_password_file_path(new_path: str) -> None:
     """
     Save the path to the password file in settings.json.
+
+    Uses:
+        SETTINGS_FILE (from src.generator) - path to the settings file.
+        json.load - to read existing settings.
+        json.dump - to write updated settings.
+
+    Args:
+        new_path: Path to the passwords file.
     """
     data = {}
     if os.path.exists(SETTINGS_FILE):
