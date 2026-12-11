@@ -517,7 +517,16 @@ def edit_password(tree: ttk.Treeview, file_path: str, parent_window: tk.Toplevel
     password_entry.insert(0, old_password)
     password_entry.pack(pady=5)
 
-    def save_edit():
+    def save_edit() -> None:
+        """
+        Save the edited password to the file and update the table.
+
+        Uses:
+            service_entry, login_entry, password_entry - for new values.
+            old_service, old_login, old_passwords - for matching.
+            load_passwords, save_passwords - for file I/O.
+            messagebox - for error/success dialogs.
+        """
         new_service = service_entry.get().strip()
         new_login = login_entry.get().strip()
         new_password = password_entry.get().strip()
