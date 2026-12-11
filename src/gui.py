@@ -566,8 +566,20 @@ def edit_password(tree: ttk.Treeview, file_path: str, parent_window: tk.Toplevel
     edit_win.grab_set()
 
 
-def export_passwords(tree, file_path, parent_window):
-    """Export the current table data to a file."""
+def export_passwords(tree: ttk.Treeview, file_path: str, parent_window: tk.Toplevel) -> None:
+    """
+    Export the current table data to a file.
+
+    Uses: tree.get_children, tree.item - to read current rows.
+    save_passwords - to write to the selected format.
+    filedialog.asksaveasfilename - for file selection.
+    messagebox - for error/success dialogs.
+
+    Args:
+        tree: The Treeview widget containing passwords.
+        file_path: Path to the original passwords file (unused, kept for compatibility).
+        parent_window: The parent window for the dialog.
+    """
     passwords = []
     for row in tree.get_children():
         values = tree.item(row, 'values')
