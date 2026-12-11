@@ -614,8 +614,20 @@ def export_passwords(tree: ttk.Treeview, file_path: str, parent_window: tk.Tople
     messagebox.showinfo("Export", f"✅ Exported to: {export_path}", parent=parent_window)
 
 
-def import_passwords(root):
-    """Import passwords from a file."""
+def import_passwords(root: tk.Tk) -> None:
+    """
+    Import passwords from a file.
+
+    Uses:
+        load_passwords - to read imported passwords.
+        load_passwords_file_path - to get current file file.
+        save_passwords - to save combined list.
+        filedialog.askopenfilename - for file selection.
+        messagebox - for dialogs.
+
+    Args:
+        root: The parent Tkinter window.
+    """
     file_path = filedialog.askopenfilename(
         title="Import passwords",
         filetypes=[
