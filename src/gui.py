@@ -752,10 +752,17 @@ def save_password_file_path(new_path: str) -> None:
             json.dump(data, f, ensure_ascii=False, indent=4)
 
 
-def load_password_file_path():
+def load_password_file_path() -> str | None:
     """
     Load the saved password file path from settings.json.
-    Returns None if the file doesn't exist or is invalid.
+
+
+    Uses:
+        SETTINGS_FILE (from src.generator) - path to the settings file.
+        json.load - to parse settings.
+
+    Returns:
+        The saved path, or None if the file doesn't exist or is invalid.
     """
     if os.path.exists(SETTINGS_FILE):
         try:
