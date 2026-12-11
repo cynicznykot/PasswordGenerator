@@ -674,13 +674,20 @@ def import_passwords(root: tk.Tk) -> None:
         messagebox.showinfo("Import", "Import cancelled.")
 
 
-def delete_selected_password(tree, file_path, parent_window):
+def delete_selected_password(tree: ttk.Treeview, file_path: str, parent_window: tk.Toplevel) -> None:
     """
     Delete the currently selected password from the table and the file.
 
-    - Prompts the user for confirmation before deletion
-    - Reloads the file, filters out the selected entry and saves the updated list
-    - Removes the row from the table
+    Uses:
+        tree.selection - to get the selected row.
+        load_passwords, save_passwords - for file I/O.
+        tree.delete - to remove the row.
+        messagebox - for confirmation/dialogs.
+
+    Args:
+        tree: The Treeview widget containing passwords.
+        file_path: Path to the passwords file.
+        parent_window: The parent window for the dialog.
     """
     selected = tree.selection()
     if not selected:
