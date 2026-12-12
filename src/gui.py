@@ -778,7 +778,20 @@ def load_password_file_path() -> str | None:
     return None
 
 
-def copy_selected_password(tree, parent_window, root):
+def copy_selected_password(tree: ttk.Treeview, parent_window: tk.Toplevel, root: tk.Tk) -> None:
+    """
+    Copy the selected password to the clipboard.
+
+    Uses:
+        tree.selection -to get the selected row.
+        root.clipboard_clear, root.clipboard_append - for clipboard access.
+        messagebox - for feedback.
+
+    Args:
+        tree: The Treeview widget containing passwords.
+        parent_window: The parent window for the dialog.
+        root: The main Tkinter window (for clipboard access).
+    """
     selected = tree.selection()
     if not selected:
         messagebox.showwarning("No selection", "Please select a password to copy.", parent=parent_window)
