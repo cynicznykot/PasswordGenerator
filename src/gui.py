@@ -877,8 +877,17 @@ def main() -> None:
     copy_status_label.pack()
 
     # --- Mouse wheel handler ---
-    def on_mouse_wheel(event):
-        """Adjust password length using the mouse wheel."""
+    def on_mouse_wheel(event: tk.Event) -> None:
+        """
+        Adjust password length using the mouse wheel.
+
+        Uses:
+            length_var - to get/set current length.
+            entry_service, entry_email, entry_password - to ignore events over entries.
+
+        Args:
+            event: The mouse wheel event.
+        """
         if event.widget in (entry_service, entry_email, entry_password):
             return
 
@@ -898,10 +907,18 @@ def main() -> None:
         if 16 <= new_value <= 64:
             length_var.set(new_value)
 
-
     # --- Password generation ---
-    def on_generate():
-        """Generate a password based on user settings."""
+    def on_generate() -> None:
+        """
+        Generate a password based on user settings.
+
+        Uses:
+            length_var, use_letters, use_digits, use_symbols - for settings.
+            build_character_pool, generate_password - for generation.
+            password_var - to display the result.
+            check_strength - to update the strength indicator.
+            strength_label - to show strength.
+        """
         length = length_var.get()
         letters = use_letters.get()
         digits = use_digits.get()
