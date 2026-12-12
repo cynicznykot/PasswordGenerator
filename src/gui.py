@@ -804,8 +804,19 @@ def copy_selected_password(tree: ttk.Treeview, parent_window: tk.Toplevel, root:
         messagebox.showinfo("Copied", "Password copied to clipboard!", parent=parent_window)
 
 
-def main():
-    """Initialize the main application window and run the Tkinter event loop."""
+def main() -> None:
+    """
+    Initialize the main application window and run the Tkinter event loop.
+
+    Uses:
+        check_for_updated - scheduled after 1 second.
+        build_character_pool, generate_password, check_strength - for generation.
+        show_passwords, import_passwords - for navigation.
+        apply_theme, toggle_theme - for theme switching.
+        save_password - for saving generated passwords.
+        filedialog - for file selection.
+        messagebox - for dialogs.
+    """
     root = tk.Tk()
     root.title("🔐 Personal Password Generator")
     root.geometry("700x750")
@@ -847,7 +858,6 @@ def main():
         pady=5
     )
     import_btn.pack(pady=5)
-
 
     # --- Title ---
     title = ttk.Label(main_frame, text="🔐 Personal Password Generator", font=('Arial', 18, 'bold'))
