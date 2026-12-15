@@ -1017,8 +1017,15 @@ def main() -> None:
 
             main_frame.configure(style="TFrame")
 
-    def toggle_theme():
-        """Switch between light and dark themes."""
+    def toggle_theme() -> None:
+        """
+        Switch between light and dark themes.
+
+        Uses:
+            theme_var - to get/set current theme.
+            apply_theme - to apply the new theme.
+            theme_toggle - to update button text.
+        """
         theme_var.get()
         if theme_var.get() == "light":
             theme_var.set('dark')
@@ -1030,8 +1037,18 @@ def main() -> None:
             theme_toggle.config(text="🌙 Dark Theme")
 
     # --- Save password to file ---
-    def save_password():
-        """Save the generated password to a file selected by the user."""
+    def save_password() -> None:
+        """
+        Save the generated password to a file selected by the user.
+
+        Uses:
+            password_var, service_var, login_var - for data.
+            entry_service, entry_email - for actual input.
+            filedialog.asksaveasfilename - for file selection/
+            save_password_file_path - to persist path.
+            load_passwords, save_passwords - for file I/O.
+            messagebox - for error dialogs.
+        """
         password = password_var.get()
         service = entry_service.get().strip()
         login = entry_email.get().strip()
