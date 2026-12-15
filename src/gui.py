@@ -941,8 +941,15 @@ def main() -> None:
             strength_label.config(text="🟢 Very Strong!", fg='green')
 
     # --- Copy password to clipboard ---
-    def copy_password():
-        """Copy the generated password to clipboard."""
+    def copy_password() -> None:
+        """
+        Copy the generated password to clipboard.
+
+        Uses:
+            password_var - to get the password.
+            root.clipboard_clear, root.clipboard_append - for clipboard access.
+            copy_status_label - for feedback.
+        """
         password = password_var.get()
         if password:
             root.clipboard_clear()
@@ -951,8 +958,19 @@ def main() -> None:
             root.after(2000, lambda: copy_status_label.config(text=""))
 
     # --- Theme management ---
-    def apply_theme(theme):
-        """Apply light or dark theme to the entire interface."""
+    def apply_theme(theme: str) -> None:
+        """
+        Apply light or dark theme to the entire interface.
+
+        Uses:
+            top_frame, main_frame, root - for background colors.
+            style - for ttk widget styles.
+            scale, length_label, strength_label, copy_button, save_button - for manual widgets.
+            generate_btn - for dark theme button styling.
+
+        Args:
+            theme: 'light' or 'dark'
+        """
         if theme == 'light':
             top_frame.config(bg='#f0f0f0')
             root.configure(bg='#f0f0f0')
