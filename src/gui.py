@@ -833,6 +833,9 @@ def main() -> None:
     main_frame = ttk.Frame(root, padding='20', borderwidth=0, relief='flat')
     main_frame.pack(fill='both', expand=True)
 
+    # --- Variables ---
+    theme_var = tk.StringVar(value='light') 
+
     # --- View passwords button ---
     view_btn = tk.Button(
         main_frame,
@@ -871,7 +874,6 @@ def main() -> None:
     password_var = tk.StringVar(value="")
     service_var = tk.StringVar(value="")
     login_var = tk.StringVar(value="")
-    theme_var = tk.StringVar(value='light')  # Current theme
 
     copy_status_label = tk.Label(main_frame, text="", font=('Arial', 10))
     copy_status_label.pack()
