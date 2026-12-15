@@ -199,12 +199,16 @@ def show_passwords(root: tk.Tk, theme: str) -> None:
         style.configure('TFrame', background='#f0f0f0')
         style.configure('TButton', background='#f0f0f0', foreground='black')
         style.configure('TEntry', fieldbackground='white', foreground='black')
+        style.configure("Treeview", background='white', foreground='black', fieldbackground='white')
+        style.configure("Treeview.Heading", background='#f0f0f0', foreground='black')
     else:
         win.configure(bg='#1e1e1e')
         style.configure('TLabel', background='#1e1e1e', foreground='white')
         style.configure('TFrame', background='#1e1e1e')
         style.configure('TButton', background='#1e1e1e', foreground='white')
         style.configure('TEntry', fieldbackground='#2d2d2d', foreground='white')
+        style.configure("Treeview", background='#2d2d2d', foreground='white', fieldbackground='#2d2d2d')
+        style.configure("Treeview.Heading", background='#1e1e1e', foreground='white')
 
     # Try to load the previously used file path
     file_path = load_password_file_path()
@@ -231,14 +235,8 @@ def show_passwords(root: tk.Tk, theme: str) -> None:
 
     if not file_path:
         win.destroy()
-        return  # User canceled
+        return
 
-    file_path_var[0] = file_path
-
-    # Save the selected path for future use
-    save_password_file_path(file_path)
-
-    # Load passwords from the selected file
     try:
         all_passwords = load_passwords(file_path)
     except ValueError as e:
@@ -249,6 +247,10 @@ def show_passwords(root: tk.Tk, theme: str) -> None:
     if not all_passwords:
         tk.Label(win, text="No passwords found.", font=('Arial', 14)).pack(pady=20)
         return
+
+    file_path_var[0] = file_path
+    all_passwords.clear()
+    all_passwords.extend(all_passwords)
 
     # --- Search bar ---
     search_frame = ttk.Frame(win)
@@ -834,7 +836,7 @@ def main() -> None:
     main_frame.pack(fill='both', expand=True)
 
     # --- Variables ---
-    theme_var = tk.StringVar(value='light') 
+    theme_var = tk.StringVar(value='light')
 
     # --- View passwords button ---
     view_btn = tk.Button(
