@@ -306,8 +306,6 @@ def show_passwords(root: tk.Tk, theme: str) -> None:
         if not new_path:
             return
 
-        file_path_var[0] = new_path
-
         try:
             new_passwords = load_passwords(new_path)
         except ValueError as e:
