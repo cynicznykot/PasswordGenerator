@@ -328,7 +328,7 @@ def show_passwords(root: tk.Tk, theme: str) -> None:
         for p in all_passwords:
             tree.insert("", "end", values=(p["service"], p["login"], p["password"]))
 
-        save_password_file_path(file_path)
+        save_password_file_path(new_path)
 
         messagebox.showinfo("Open File", f"✅ Loaded {len(all_passwords)} passwords", parent=win)
 
