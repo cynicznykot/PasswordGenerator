@@ -235,8 +235,9 @@ def show_passwords(root: tk.Tk, theme: str) -> None:
 
     if not file_path:
         win.destroy()
-        return
+        return  # User canceled
 
+    # Load passwords from the selected file
     try:
         all_passwords = load_passwords(file_path)
     except ValueError as e:
@@ -249,8 +250,7 @@ def show_passwords(root: tk.Tk, theme: str) -> None:
         return
 
     file_path_var[0] = file_path
-    all_passwords.clear()
-    all_passwords.extend(all_passwords)
+    save_password_file_path(file_path)
 
     # --- Search bar ---
     search_frame = ttk.Frame(win)
