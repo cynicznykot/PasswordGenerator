@@ -819,7 +819,7 @@ def main() -> None:
     """
     root = tk.Tk()
     root.title("🔐 Personal Password Generator")
-    root.geometry("700x750")
+    root.geometry("700x800")
     root.after(1000, check_for_updates)
     root.focus_set()
 
@@ -835,6 +835,13 @@ def main() -> None:
 
     # --- Variables ---
     theme_var = tk.StringVar(value='light')
+    length_var = tk.IntVar(value=16)
+    use_letters = tk.BooleanVar(value=True)
+    use_digits = tk.BooleanVar(value=True)
+    use_symbols = tk.BooleanVar(value=True)
+    password_var = tk.StringVar(value="")
+    service_var = tk.StringVar(value="")
+    login_var = tk.StringVar(value="")
 
     # --- View passwords button ---
     view_btn = tk.Button(
