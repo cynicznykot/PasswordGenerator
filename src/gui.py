@@ -843,6 +843,10 @@ def main() -> None:
     service_var = tk.StringVar(value="")
     login_var = tk.StringVar(value="")
 
+    # --- Header ---
+    header_frame = ttk.Frame(main_frame)
+    header_frame.pack(fill='x', pady=(0, 15))
+
     # --- View passwords button ---
     view_btn = tk.Button(
         main_frame,
