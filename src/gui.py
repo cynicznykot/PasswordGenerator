@@ -850,6 +850,18 @@ def main() -> None:
     title = ttk.Label(header_frame, text="🔐 Personal Password Generator", font=('Arial', 18, 'bold'))
     title.pack(side='left')
 
+    theme_toggle = tk.Button(
+        header_frame,
+        text="🌙 Dark Theme",
+        command=lambda: toggle_theme(),
+        font=('Arial', 12),
+        bg='#2196F3',
+        fg='white',
+        padx=10,
+        pady=5,
+    )
+    theme_toggle.pack(side='right')
+
     # --- View passwords button ---
     view_btn = tk.Button(
         main_frame,
@@ -1224,18 +1236,6 @@ def main() -> None:
     # Button Change Theme
     top_frame = tk.Frame(main_frame, borderwidth=0, highlightthickness=0, bg='lightgray')
     top_frame.pack(pady=(0, 15))
-
-    theme_toggle = tk.Button(
-        top_frame,
-        text="🌙 Dark Theme",
-        command=toggle_theme,
-        font=('Arial', 12),
-        bg='#2196F3',
-        fg='white',
-        padx=10,
-        pady=5,
-    )
-    theme_toggle.pack(side='right')
 
     # Launch Window
     apply_theme('light')
