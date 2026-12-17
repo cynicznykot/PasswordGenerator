@@ -847,6 +847,9 @@ def main() -> None:
     header_frame = ttk.Frame(main_frame)
     header_frame.pack(fill='x', pady=(0, 15))
 
+    title = ttk.Label(header_frame, text="🔐 Personal Password Generator", font=('Arial', 18, 'bold'))
+    title.pack(side='left')
+
     # --- View passwords button ---
     view_btn = tk.Button(
         main_frame,
@@ -872,19 +875,6 @@ def main() -> None:
         pady=5
     )
     import_btn.pack(pady=5)
-
-    # --- Title ---
-    title = ttk.Label(main_frame, text="🔐 Personal Password Generator", font=('Arial', 18, 'bold'))
-    title.pack(pady=(0, 15))
-
-    # --- Variables ---
-    length_var = tk.IntVar(value=16)
-    use_letters = tk.BooleanVar(value=True)
-    use_digits = tk.BooleanVar(value=True)
-    use_symbols = tk.BooleanVar(value=True)
-    password_var = tk.StringVar(value="")
-    service_var = tk.StringVar(value="")
-    login_var = tk.StringVar(value="")
 
     copy_status_label = tk.Label(main_frame, text="", font=('Arial', 10))
     copy_status_label.pack()
