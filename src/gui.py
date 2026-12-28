@@ -862,6 +862,29 @@ def main() -> None:
     )
     theme_toggle.pack(side='right')
 
+    # --- Password settings ---
+    settings_frame = ttk.LabelFrame(main_frame, text="Password settings", padding=10)
+    settings_frame.pack(fill='x', pady=(0, 10))
+
+    ttk.Label(settings_frame, text="Length:").pack(anchor='w')
+    scale_frame = ttk.Frame(settings_frame)
+    scale_frame.pack(fill='x', pady=(0, 5))
+
+    scale = tk.Scale(
+        main_frame,
+        from_=16,
+        to=64,
+        orient="horizontal",
+        variable=length_var,
+        length=400,
+        resolution=1,
+        highlightthickness=0,
+        troughcolor='lightgray',
+        sliderlength=0,
+    )
+    scale.pack(pady=(0, 10))
+
+
     # --- View passwords button ---
     view_btn = tk.Button(
         main_frame,
@@ -1113,20 +1136,6 @@ def main() -> None:
 
     # Length mark
     ttk.Label(main_frame, text="Length Password:").pack(anchor='center')
-
-    # Slider
-    scale = tk.Scale(
-        main_frame,
-        from_=16,
-        to=64,
-        orient="horizontal",
-        variable=length_var,
-        length=400,
-        resolution=1,
-        highlightthickness=0,
-        troughcolor='lightgray',
-    )
-    scale.pack(pady=(0, 10))
 
     # Mouse wheel control linked to the main window
     root.bind("<MouseWheel>", on_mouse_wheel)
